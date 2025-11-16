@@ -1,5 +1,6 @@
 import streamlit as st
 import plotly.express as px
+from backend import get_data
 st.title("weather forecast for the  next days")
 
 place=st.text_input('place',placeholder='enter the place')
@@ -10,3 +11,4 @@ option=st.selectbox('select the data to view',
 st.subheader(f'{option} of {place} for the upcoming {days} days!!')
 
 
+filtered_data=get_data(place,days,option)
